@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Camiseta básica premium",
+    "price": 1500,
+    "image": "img/camiseta.jpg",
+    "category": "Ropas",
+    "description": "Camiseta de algodón suave y duradera.",
+    "soldOut": false
+  },
+  {
+    "id": 2,
+    "name": "Vestido casual de verano",
+    "price": 3800,
+    "image": "img/vestido.jpg",
+    "category": "Ropas",
+    "description": "Vestido ligero y fresco, ideal para el clima cubano.",
+    "soldOut": false
+  }
+]

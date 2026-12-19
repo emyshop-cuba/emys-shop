@@ -1,0 +1,31 @@
+# Configuración de Pages CMS para Emys Shop
+media:
+  input: img                # Carpeta del repositorio donde se guardan las fotos
+  output: /emys-shop/img    # Ruta pública para mostrar las fotos en la tienda
+
+content:
+  - name: "productos"
+    label: "Productos"
+    type: "file"
+    path: "js/products.json" # Ruta a tu archivo de productos
+    list: true               # Indica que el archivo es una lista (array) de productos
+    fields:
+      - { name: "id", label: "ID (número único)", type: "number" }
+      - { name: "name", label: "Nombre del producto", type: "string" }
+      - { name: "price", label: "Precio (en CUP)", type: "number" }
+      - { name: "image", label: "Imagen", type: "image" }
+      - name: "category"
+        label: "Categoría"
+        type: "select"
+        options:
+          values:
+            - "Ropas"
+            - "Calzados"
+            - "Juguetes"
+            - "Kits de Maquillajes"
+            - "Útiles Escolares"
+            - "Útiles Del Hogar"
+            - "Alimentos"
+            - "Equipos Electrodomésticos"
+      - { name: "description", label: "Descripción", type: "text" }
+      - { name: "soldOut", label: "¿Agotado?", type: "boolean", default: false }

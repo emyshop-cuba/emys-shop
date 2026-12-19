@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emys Shop | Tienda Online en Guanabacoa</title>
+  <meta name="description" content="Emys Shop - Tu tienda de confianza en Guanabacoa, La Habana. Ropas, calzados, juguetes, maquillaje, útiles y más. Haz tu pedido por WhatsApp.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Barra de anuncio -->
+  <div class="announcement-bar">
+    ✨ Envíos en La Habana, Guanabacoa · Haz tu pedido por WhatsApp ✨
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__container">
+      <a href="#" class="header__logo">Emys Shop</a>
+      <nav class="header__nav">
+        <a href="#catalogo">Catálogo</a>
+        <button id="cart-btn" class="header__cart-btn" aria-label="Abrir carrito">
+          🛒 <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero__content">
+      <span class="hero__badge">🇨🇺 Hecho en Cuba</span>
+      <h1 class="hero__title">Bienvenido a <span class="hero__title-accent">Emys Shop</span></h1>
+      <p class="hero__subtitle">Tu tienda de confianza en Guanabacoa, La Habana. Encuentra ropas, calzados, juguetes, maquillaje y mucho más. Pide fácil por WhatsApp.</p>
+      <a href="#catalogo" class="btn btn--primary">Ver productos</a>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main id="catalogo" class="catalog container">
+    <div class="catalog__header">
+      <h2 class="catalog__title">Nuestro Catálogo</h2>
+      <p class="catalog__subtitle">Precios en pesos cubanos (CUP)</p>
+      <div class="catalog__controls">
+        <input type="search" id="search-input" placeholder="Buscar productos..." class="search-input">
+        <div id="category-filters" class="category-filters"></div>
+      </div>
+    </div>
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__container">
+      <div class="footer__brand">
+        <h3 class="footer__logo">Emys Shop</h3>
+        <p class="footer__tagline">Calidad y confianza a tu puerta 💗</p>
+      </div>
+      <div class="footer__info">
+        <p>📍 La Habana, Guanabacoa</p>
+        <p>💬 Pedidos por WhatsApp</p>
+        <p>🇨🇺 Precios en CUP</p>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Emys Shop · Todos los derechos reservados</p>
+    </div>
+  </footer>
+
+  <!-- Carrito lateral -->
+  <div id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-drawer__overlay" id="cart-overlay"></div>
+    <aside class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h2>Tu Pedido</h2>
+        <button id="close-cart" class="cart-drawer__close-btn" aria-label="Cerrar carrito">&times;</button>
+      </div>
+      <div id="cart-items" class="cart-drawer__items"></div>
+      <div class="cart-drawer__footer">
+        <div class="cart-drawer__total">
+          <span>Total:</span>
+          <span id="cart-total">$0 CUP</span>
+        </div>
+        <button id="checkout-btn" class="btn btn--whatsapp">
+          Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Vista Rápida -->
+  <div id="quick-view-modal" class="modal" aria-hidden="true">
+    <div class="modal__overlay" id="modal-overlay"></div>
+    <div class="modal__content">
+      <button id="close-modal" class="modal__close-btn" aria-label="Cerrar vista rápida">&times;</button>
+      <div id="modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" aria-live="polite"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
