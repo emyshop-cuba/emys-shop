@@ -339,5 +339,13 @@
     "category": "Calzados",
     "description": "Zapatillas De Vestir",
     "soldOut": false
+  },
+  {
+    "id": 39,
+    "name": "EcoFlow Delta 3 Classic",
+    "image": "/emys-shop/img/ecoflow.jpg",
+    "category": "Equipos Electrodomésticos",
+    "description": "Delta 3 Classic (Nuevo)",
+    "soldOut": false
   }
 ]
