@@ -16,5 +16,328 @@
     "category": "Útiles Escolares",
     "description": "Kit de cajita para la escuela",
     "soldOut": false
+  },
+  {
+    "id": 3,
+    "name": "Carrito De Niño",
+    "price": 800,
+    "image": "/emys-shop/img/carritodenino.jpg",
+    "category": "Juguetes",
+    "description": "Carritos.",
+    "soldOut": false
+  },
+  {
+    "id": 4,
+    "name": "Cajas De Lapices De Colores",
+    "price": 300,
+    "image": "/emys-shop/img/colores.jpg",
+    "category": "Útiles Escolares",
+    "description": "Caja de lapices de colores",
+    "soldOut": false
+  },
+  {
+    "id": 5,
+    "name": "Kit de Reglas",
+    "price": 350,
+    "image": "/emys-shop/img/combosdereglas.jpg",
+    "category": "Útiles Escolares",
+    "description": "Kit De Reglas",
+    "soldOut": false
+  },
+  {
+    "id": 6,
+    "name": "Crayito De Colores",
+    "price": 350,
+    "image": "/emys-shop/img/crayitodecolores.jpg",
+    "category": "Útiles Escolares",
+    "description": "Montable y desmontable los colores.",
+    "soldOut": false
+  },
+  {
+    "id": 7,
+    "name": "Felpas",
+    "image": "/emys-shop/img/felpas.jpg",
+    "category": "Ropas",
+    "description": "Felpas",
+    "soldOut": false
+  },
+  {
+    "id": 8,
+    "name": "Goma De Borrar",
+    "price": 350,
+    "image": "/emys-shop/img/gomadeborrar.jpg",
+    "category": "Útiles Escolares",
+    "description": "Gomas De Borrar con Temáticas.",
+    "soldOut": false
+  },
+  {
+    "id": 9,
+    "name": "Juego Deportivo",
+    "price": 5000,
+    "image": "/emys-shop/img/juegodeportivohombre.jpg",
+    "category": "Ropas",
+    "description": "Juego Deportivo.",
+    "soldOut": false
+  },
+  {
+    "id": 10,
+    "name": "Juego de Vestir Azul Oscuro",
+    "price": 5000,
+    "image": "/emys-shop/img/juegodevestirazuloscuro.jpg",
+    "category": "Ropas",
+    "description": "Juego De Vestir",
+    "soldOut": false
+  },
+  {
+    "id": 11,
+    "name": "Juego Beish Clasico",
+    "price": 5000,
+    "image": "/emys-shop/img/juegoveichclasicohombre.jpg",
+    "category": "Ropas",
+    "description": "Juego Beish Clasico.",
+    "soldOut": false
+  },
+  {
+    "id": 12,
+    "name": "Juego De Vestir Azul Rey",
+    "price": 5000,
+    "image": "/emys-shop/img/jueguitohombreazul.jpg",
+    "category": "Ropas",
+    "description": "Juego De Vestir Azul Rey",
+    "soldOut": false
+  },
+  {
+    "id": 13,
+    "name": "Juego De Vestir Verde",
+    "price": 5000,
+    "image": "/emys-shop/img/jueguitohombreverde.jpg",
+    "category": "Ropas",
+    "description": "Juego De Vestir",
+    "soldOut": false
+  },
+  {
+    "id": 14,
+    "name": "Kit De Carritos (Niño)",
+    "price": 1200,
+    "image": "/emys-shop/img/kitdecarritosnino.jpg",
+    "category": "Juguetes",
+    "description": "Se impulsan con catapultas.",
+    "soldOut": false
+  },
+  {
+    "id": 15,
+    "name": "Kit Completo De Cejas",
+    "price": 1500,
+    "image": "/emys-shop/img/kitdecejas.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Kit De Cejas",
+    "soldOut": false
+  },
+  {
+    "id": 16,
+    "name": "Kit De Geometria",
+    "price": 1500,
+    "image": "/emys-shop/img/kitdegeometria.jpg",
+    "category": "Útiles Escolares",
+    "description": "Kit De Geometria",
+    "soldOut": false
+  },
+  {
+    "id": 17,
+    "name": "Kit Completo De Pestañas",
+    "price": 1800,
+    "image": "/emys-shop/img/kitdepestanas.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Kit Completo De Pestañas",
+    "soldOut": false
+  },
+  {
+    "id": 18,
+    "name": "Lampara LED Selladora",
+    "price": 1000,
+    "image": "/emys-shop/img/lamparaledsellador.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Lampara LED Selladora con su cargador y todo.",
+    "soldOut": false
+  },
+  {
+    "id": 19,
+    "name": "Kit de Lapices con tematica de Ositos",
+    "price": 350,
+    "image": "/emys-shop/img/ositos.jpg",
+    "category": "Útiles Escolares",
+    "description": "Lapices con tematica de Ositos",
+    "soldOut": false
+  },
+  {
+    "id": 20,
+    "name": "Pantaloneta De Color Negro",
+    "price": 800,
+    "image": "/emys-shop/img/pantaloneta.jpg",
+    "category": "Ropas",
+    "description": "Pantaloneta Negra",
+    "soldOut": false
+  },
+  {
+    "id": 21,
+    "name": "Pantalon De Mezclilla",
+    "price": 800,
+    "image": "/emys-shop/img/pantolondemesclilla.jpg",
+    "category": "Ropas",
+    "description": "Pantalon de Mezclilla con abertura",
+    "soldOut": false
+  },
+  {
+    "id": 22,
+    "name": "Pegamento De Pestañas",
+    "price": 800,
+    "image": "/emys-shop/img/pegamentodepestana.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Pegamentos de pestañas con Duración de 65 días.",
+    "soldOut": false
+  },
+  {
+    "id": 23,
+    "name": "Caja de pestañas de fantasia",
+    "price": 800,
+    "image": "/emys-shop/img/pestanacoloresnaranjas.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Caja de pestañas de fantasia",
+    "soldOut": false
+  },
+  {
+    "id": 24,
+    "name": "Pestaña De Colores (Fantasia Grandes)",
+    "price": 1200,
+    "image": "/emys-shop/img/pestanacoloresrosados.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Pestaña De Colores (Fantasia Grandes)",
+    "soldOut": false
+  },
+  {
+    "id": 25,
+    "name": "Pestaña De Mariposas (Pelo a Pelo)",
+    "price": 800,
+    "image": "/emys-shop/img/pestanamariposa.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Pestañas De Mariposas (Pelo a Pelo)",
+    "soldOut": false
+  },
+  {
+    "id": 26,
+    "name": "Pestañas Pelo a Pelo (Natural)",
+    "price": 1200,
+    "image": "/emys-shop/img/pestanapeloapelo.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Pestañas Pelo a Pelo (Natural)",
+    "soldOut": false
+  },
+  {
+    "id": 27,
+    "name": "Pestañas Pelo a Pelo De Colores",
+    "price": 1000,
+    "image": "/emys-shop/img/pestanapeloapelocolores.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Pestañas Pelo a Pelo De Colores",
+    "soldOut": false
+  },
+  {
+    "id": 28,
+    "name": "Pistola De Burbujas",
+    "price": 1500,
+    "image": "/emys-shop/img/pistolanino.jpg",
+    "category": "Juguetes",
+    "description": "Pistola De Burbujas con su Liquido",
+    "soldOut": false
+  },
+  {
+    "id": 29,
+    "name": "Plumones",
+    "price": 50,
+    "image": "/emys-shop/img/plumones.jpg",
+    "category": "Útiles Escolares",
+    "description": "Plumones, 50cup cada unidad ",
+    "soldOut": false
+  },
+  {
+    "id": 30,
+    "name": "Pulover Color Entero",
+    "price": 1200,
+    "image": "/emys-shop/img/pulovercolorentero.jpg",
+    "category": "Ropas",
+    "description": "Pulover Color Entero",
+    "soldOut": false
+  },
+  {
+    "id": 31,
+    "name": "Pulovers Raya Ancha",
+    "price": 1200,
+    "image": "/emys-shop/img/puloversrayaancha.jpg",
+    "category": "Ropas",
+    "description": "Pulovers Raya Ancha",
+    "soldOut": false
+  },
+  {
+    "id": 32,
+    "name": "Pulovers Raya Fina",
+    "price": 1200,
+    "image": "/emys-shop/img/puloversrayafina.jpg",
+    "category": "Ropas",
+    "description": "Pulovers Raya Fina",
+    "soldOut": false
+  },
+  {
+    "id": 33,
+    "name": "Removedor De Pestañas",
+    "price": 800,
+    "image": "/emys-shop/img/removedordepestanas.jpg",
+    "category": "Kits de Maquillajes",
+    "description": "Removedor De Pestañas",
+    "soldOut": false
+  },
+  {
+    "id": 34,
+    "name": "Saca Puntas Con Gomas",
+    "price": 300,
+    "image": "/emys-shop/img/sacapuntas.jpg",
+    "category": "Útiles Escolares",
+    "description": "Saca Puntas Con Gomas",
+    "soldOut": false
+  },
+  {
+    "id": 35,
+    "name": "Vestido Negro (Shein)",
+    "price": 3500,
+    "image": "/emys-shop/img/vestidonegro.jpg",
+    "category": "Ropas",
+    "description": "Vestido Negro (Shein)",
+    "soldOut": false
+  },
+  {
+    "id": 36,
+    "name": "Zapatillas Clasicas (Corte Vans)",
+    "price": 3500,
+    "image": "/emys-shop/img/zapatillascarmelitas.jpg",
+    "category": "Calzados",
+    "description": "Zapatillas Clasicas (Corte Vans)",
+    "soldOut": false
+  },
+  {
+    "id": 37,
+    "name": "Zapatillas De Vestir (Azul Rey)",
+    "price": 3500,
+    "image": "/emys-shop/img/zapatillasdevestirazules.jpg",
+    "category": "Calzados",
+    "description": "Zapatillas De Vestir (Azul Rey)",
+    "soldOut": false
+  },
+  {
+    "id": 38,
+    "name": "Zapatillas De Vestir",
+    "price": 3500,
+    "image": "/emys-shop/img/zapatillasdevestir.jpg",
+    "category": "Calzados",
+    "description": "Zapatillas De Vestir",
+    "soldOut": false
   }
 ]
