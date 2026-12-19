@@ -829,5 +829,36 @@ body {
 @media (max-width: 768px) {
   .header {
     position: static;
+	
+/* --- Logo --- */
+.header__logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.header__logo-img {
+  height: 44px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.footer__logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 640px) {
+  .header__logo-img {
+    height: 36px;
+  }
+  .footer__logo-img {
+    height: 48px;
+  }
+}
   }
 }
