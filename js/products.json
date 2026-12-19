@@ -7,5 +7,14 @@
     "category": "Útiles Del Hogar",
     "description": "Cafetera.",
     "soldOut": false
+  },
+  {
+    "id": 2,
+    "name": "Cajitas Kit Escolar",
+    "price": 400,
+    "image": "/emys-shop/img/cajitas.jpg",
+    "category": "Útiles Escolares",
+    "description": "Kit de cajita para la escuela",
+    "soldOut": false
   }
 ]
