@@ -3,7 +3,7 @@
 // Carga productos desde js/products.json (el que edita Pages CMS)
 // ============================================================
 
-const WHATSAPP_NUMBER = "5355551234"; // ← Pon aquí tu número real (53 + número, sin + ni espacios)
+const WHATSAPP_NUMBER = "+5356089253"; // ← Pon aquí tu número real (53 + número, sin + ni espacios)
 
 let PRODUCTS = [];
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
