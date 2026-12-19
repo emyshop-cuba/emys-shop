@@ -100,6 +100,17 @@ body {
   background-clip: text;
   text-decoration: none;
   letter-spacing: -0.03em;
+  display: flex;
+  align-items: center;
+}
+
+.header__logo-img {
+  height: 44px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
 }
 
 .header__nav {
@@ -482,6 +493,62 @@ body {
   transform: translateY(-1px);
 }
 
+/* --- Botón "Agregar" en estado Añadido --- */
+.product-card__add-btn.is-added {
+  background: var(--color-success) !important;
+  background-image: none !important;
+  color: white;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+  transform: scale(1.02);
+}
+
+.product-card__add-btn.is-added:hover {
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.35);
+}
+
+.product-card__add-btn:disabled {
+  cursor: default;
+}
+
+/* --- Producto agotado --- */
+.product-card--sold-out .product-card__image {
+  filter: grayscale(0.7);
+  opacity: 0.75;
+}
+
+.product-card--sold-out .product-card__title {
+  color: var(--color-text-light);
+}
+
+.product-card__sold-out-badge {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  background: #ef4444;
+  color: white;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-md);
+  z-index: 2;
+}
+
+.product-card__add-btn:disabled {
+  background: #d1d5db;
+  color: #6b7280;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+.product-card__add-btn:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
 /* --- Carrito Lateral (Drawer) --- */
 .cart-drawer {
   position: fixed;
@@ -764,6 +831,14 @@ body {
   margin-bottom: 0.5rem;
 }
 
+.footer__logo-img {
+  height: 56px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
 .footer__tagline {
   color: var(--color-text-light);
   font-size: 0.92rem;
@@ -790,6 +865,13 @@ body {
   .announcement-bar {
     font-size: 0.78rem;
     padding: 0.45rem 0.75rem;
+  }
+  .header__logo-img {
+    height: 34px;
+    max-width: 120px;
+  }
+  .footer__logo-img {
+    height: 48px;
   }
   .hero {
     padding: 3rem 1rem;
@@ -829,36 +911,5 @@ body {
 @media (max-width: 768px) {
   .header {
     position: static;
-	
-/* --- Logo --- */
-.header__logo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.header__logo-img {
-  height: 44px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-}
-
-.footer__logo-img {
-  height: 56px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  margin-bottom: 0.5rem;
-}
-
-@media (max-width: 640px) {
-  .header__logo-img {
-    height: 36px;
-  }
-  .footer__logo-img {
-    height: 48px;
-  }
-}
   }
 }

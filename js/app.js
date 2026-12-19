@@ -3,7 +3,7 @@
 // Carga productos desde js/products.json (el que edita Pages CMS)
 // ============================================================
 
-const WHATSAPP_NUMBER = "+5356089253"; // ← Pon aquí tu número real (53 + número, sin + ni espacios)
+const WHATSAPP_NUMBER = "5355551234"; // ← Pon aquí tu número real (53 + número, sin + ni espacios)
 
 let PRODUCTS = [];
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
@@ -101,7 +101,7 @@ function renderProducts(products) {
           <p class="product-card__price">${formatCUP(product.price)}</p>
           ${isSoldOut
             ? `<button class="product-card__add-btn" disabled>Agotado</button>`
-            : `<button class="product-card__add-btn" onclick="addToCart(${product.id})">Agregar al carrito</button>`
+            : `<button class="product-card__add-btn" onclick="addToCart(${product.id}, this)">Agregar al carrito</button>`
           }
         </div>
       </article>
@@ -139,7 +139,7 @@ searchInput.addEventListener("input", (e) => {
 });
 
 // --- Carrito ---
-window.addToCart = function(id) {
+window.addToCart = function(id, buttonEl) {
   const product = PRODUCTS.find(p => Number(p.id) === Number(id));
   if (!product || product.soldOut === true) return;
 
@@ -151,6 +151,22 @@ window.addToCart = function(id) {
   }
   saveCart();
   showToast(`💗 ${product.name} agregado`);
+
+  // Feedback visual en el botón: "✓ Añadido" durante 1.5s
+  if (buttonEl) {
+    const originalText = buttonEl.dataset.originalText || buttonEl.textContent;
+    buttonEl.dataset.originalText = originalText;
+    buttonEl.textContent = "✓ Añadido";
+    buttonEl.classList.add("is-added");
+    buttonEl.disabled = true;
+
+    clearTimeout(buttonEl._addedTimer);
+    buttonEl._addedTimer = setTimeout(() => {
+      buttonEl.textContent = originalText;
+      buttonEl.classList.remove("is-added");
+      buttonEl.disabled = false;
+    }, 1500);
+  }
 };
 
 window.removeFromCart = function(id) {
@@ -233,7 +249,7 @@ window.openQuickView = function(id) {
         <p style="color: var(--color-text-light); margin-bottom: 1.25rem; line-height: 1.6;">${escapeHtml(product.description)}</p>
         ${product.soldOut === true
           ? `<button class="btn btn--primary" disabled style="width: 100%; opacity: .6; cursor: not-allowed;">Agotado</button>`
-          : `<button class="btn btn--primary" onclick="addToCart(${product.id}); closeQuickView();" style="width: 100%;">Agregar al carrito</button>`
+          : `<button class="btn btn--primary" onclick="addToCart(${product.id}, this); setTimeout(closeQuickView, 700);" style="width: 100%;">Agregar al carrito</button>`
         }
       </div>
     </div>
