@@ -1,14 +1,16 @@
-// --- Configuración de Emys Shop ---
-// IMPORTANTE: Reemplaza este número por el tuyo.
-// Formato Cuba: 53 + número (ej. 5355551234). Sin +, sin espacios, sin guiones.
-const WHATSAPP_NUMBER = "+5356089253";
+// ============================================================
+// Emys Shop - app.js
+// Carga productos desde js/products.json (el que edita Pages CMS)
+// ============================================================
 
-// --- Estado ---
+const WHATSAPP_NUMBER = "5355551234"; // ← Pon aquí tu número real (53 + número, sin + ni espacios)
+
+let PRODUCTS = [];
 let cart = JSON.parse(localStorage.getItem("cart") || "[]");
 let currentFilter = "all";
 let currentSearch = "";
 
-// --- Referencias del DOM ---
+// --- Referencias DOM ---
 const productGrid = document.getElementById("product-grid");
 const cartCountEl = document.getElementById("cart-count");
 const cartDrawer = document.getElementById("cart-drawer");
@@ -26,7 +28,19 @@ const closeModalBtn = document.getElementById("close-modal");
 const modalBody = document.getElementById("modal-body");
 const toastEl = document.getElementById("toast");
 
-// --- Formateo de moneda (CUP) ---
+// --- Emojis por categoría ---
+const CATEGORY_EMOJI = {
+  "Ropas": "👗",
+  "Calzados": "👟",
+  "Juguetes": "🧸",
+  "Kits de Maquillajes": "💄",
+  "Útiles Escolares": "📚",
+  "Útiles Del Hogar": "🏠",
+  "Alimentos": "🍎",
+  "Equipos Electrodomésticos": "🔌"
+};
+
+// --- Formato CUP ---
 function formatCUP(price) {
   const formatted = Number(price).toLocaleString("en-US", {
     minimumFractionDigits: 0,
@@ -62,33 +76,39 @@ function escapeHtml(str) {
   return div.innerHTML;
 }
 
-// --- Renderizado de productos ---
+// --- Renderizado ---
 function renderProducts(products) {
-  if (products.length === 0) {
+  if (!products || products.length === 0) {
     productGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--color-text-light); padding: 3rem 0; font-weight: 500;">No se encontraron productos 🔍</p>`;
     return;
   }
 
   productGrid.innerHTML = products.map(product => {
     const emoji = CATEGORY_EMOJI[product.category] || "🛍️";
+    const isSoldOut = product.soldOut === true;
+
     return `
-      <article class="product-card">
+      <article class="product-card ${isSoldOut ? 'product-card--sold-out' : ''}">
         <div class="product-card__image-container">
-          <img src="${product.image}" alt="${escapeHtml(product.name)}" class="product-card__image" loading="lazy">
+          <img src="${product.image}" alt="${escapeHtml(product.name)}" class="product-card__image" loading="lazy"
+               onerror="this.onerror=null; this.src='img/placeholder.jpg';">
+          ${isSoldOut ? '<span class="product-card__sold-out-badge">AGOTADO</span>' : ''}
           <button class="product-card__quick-view-btn" onclick="openQuickView(${product.id})">Vista rápida</button>
         </div>
         <div class="product-card__body">
           <span class="product-card__category">${emoji} ${product.category}</span>
           <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
           <p class="product-card__price">${formatCUP(product.price)}</p>
-          <button class="product-card__add-btn" onclick="addToCart(${product.id})">Agregar al carrito</button>
+          ${isSoldOut
+            ? `<button class="product-card__add-btn" disabled>Agotado</button>`
+            : `<button class="product-card__add-btn" onclick="addToCart(${product.id})">Agregar al carrito</button>`
+          }
         </div>
       </article>
     `;
   }).join("");
 }
 
-// --- Filtros y búsqueda ---
 function getFilteredProducts() {
   return PRODUCTS.filter(product => {
     const matchesFilter = currentFilter === "all" || product.category === currentFilter;
@@ -120,10 +140,10 @@ searchInput.addEventListener("input", (e) => {
 
 // --- Carrito ---
 window.addToCart = function(id) {
-  const product = PRODUCTS.find(p => p.id === id);
-  if (!product) return;
+  const product = PRODUCTS.find(p => Number(p.id) === Number(id));
+  if (!product || product.soldOut === true) return;
 
-  const existingItem = cart.find(item => item.id === id);
+  const existingItem = cart.find(item => item.id === product.id);
   if (existingItem) {
     existingItem.qty += 1;
   } else {
@@ -160,7 +180,7 @@ function updateCartUI() {
   cartTotalEl.textContent = formatCUP(total);
 }
 
-// --- Drawer del carrito ---
+// --- Drawer ---
 function openCart() {
   cartDrawer.setAttribute("aria-hidden", "false");
   lockScroll();
@@ -175,7 +195,7 @@ cartBtn.addEventListener("click", openCart);
 closeCartBtn.addEventListener("click", closeCart);
 cartOverlay.addEventListener("click", closeCart);
 
-// --- Checkout por WhatsApp ---
+// --- Checkout WhatsApp ---
 checkoutBtn.addEventListener("click", () => {
   if (cart.length === 0) {
     showToast("Tu carrito está vacío 🛒");
@@ -196,9 +216,9 @@ checkoutBtn.addEventListener("click", () => {
   window.open(url, "_blank");
 });
 
-// --- Vista rápida (Quick View) ---
+// --- Vista rápida ---
 window.openQuickView = function(id) {
-  const product = PRODUCTS.find(p => p.id === id);
+  const product = PRODUCTS.find(p => Number(p.id) === Number(id));
   if (!product) return;
 
   const emoji = CATEGORY_EMOJI[product.category] || "🛍️";
@@ -211,7 +231,10 @@ window.openQuickView = function(id) {
         <h2 style="margin: 0.5rem 0; font-size: 1.5rem; font-weight: 800;">${escapeHtml(product.name)}</h2>
         <p class="product-card__price" style="font-size: 1.6rem; margin-bottom: 1rem;">${formatCUP(product.price)}</p>
         <p style="color: var(--color-text-light); margin-bottom: 1.25rem; line-height: 1.6;">${escapeHtml(product.description)}</p>
-        <button class="btn btn--primary" onclick="addToCart(${product.id}); closeQuickView();" style="width: 100%;">Agregar al carrito</button>
+        ${product.soldOut === true
+          ? `<button class="btn btn--primary" disabled style="width: 100%; opacity: .6; cursor: not-allowed;">Agotado</button>`
+          : `<button class="btn btn--primary" onclick="addToCart(${product.id}); closeQuickView();" style="width: 100%;">Agregar al carrito</button>`
+        }
       </div>
     </div>
   `;
@@ -228,7 +251,6 @@ window.closeQuickView = function() {
 closeModalBtn.addEventListener("click", closeQuickView);
 modalOverlay.addEventListener("click", closeQuickView);
 
-// --- Cerrar con Escape ---
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     if (quickViewModal.getAttribute("aria-hidden") === "false") closeQuickView();
@@ -236,11 +258,31 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// --- Inicialización ---
-function init() {
-  renderCategoryFilters();
-  renderProducts(getFilteredProducts());
-  updateCartUI();
+// --- Carga de productos desde JSON ---
+async function loadProducts() {
+  try {
+    const res = await fetch(`js/products.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data)) throw new Error("js/products.json debe ser una lista [ ... ]");
+
+    PRODUCTS = data.map(p => ({
+      id: Number(p.id),
+      name: String(p.name ?? ""),
+      price: Number(p.price) || 0,
+      image: String(p.image ?? ""),
+      category: String(p.category ?? "Ropas"),
+      description: String(p.description ?? ""),
+      soldOut: p.soldOut === true || p.soldOut === "true"
+    }));
+
+    renderCategoryFilters();
+    renderProducts(getFilteredProducts());
+    updateCartUI();
+  } catch (err) {
+    console.error("Error cargando productos:", err);
+    productGrid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: var(--color-text-light); padding: 3rem 0; font-weight: 500;">No se pudieron cargar los productos 😢<br><small>Revisa que js/products.json exista y sea una lista JSON válida.</small></p>`;
+  }
 }
 
-init();
+loadProducts();
