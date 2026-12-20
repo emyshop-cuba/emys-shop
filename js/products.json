@@ -96,7 +96,7 @@
     "image": "/emys-shop/img/juegoveichclasicohombre.jpg",
     "category": "Ropas",
     "description": "Juego Beish Clasico.",
-    "soldOut": false
+    "soldOut": true
   },
   {
     "id": 12,
