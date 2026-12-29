@@ -69,7 +69,7 @@
     "image": "/emys-shop/img/gomadeborrar.jpg",
     "category": "Útiles Escolares",
     "description": "Gomas De Borrar con Temáticas.",
-    "soldOut": false
+    "soldOut": true
   },
   {
     "id": 9,
@@ -348,6 +348,15 @@
     "image": "/emys-shop/img/ecoflow.jpg",
     "category": "Equipos Electrodomésticos",
     "description": "Delta 3 Classic (Nuevo) 600 USD",
+    "soldOut": false
+  },
+  {
+    "id": 40,
+    "name": "Pantalon Verde",
+    "price": 3500,
+    "image": "/emys-shop/img/pantalondevestirverde.jpg",
+    "category": "Ropas",
+    "description": "Pantalón De Vestir",
     "soldOut": false
   }
 ]
