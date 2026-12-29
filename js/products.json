@@ -63,15 +63,6 @@
     "soldOut": false
   },
   {
-    "id": 8,
-    "name": "Goma De Borrar",
-    "price": 350,
-    "image": "/emys-shop/img/gomadeborrar.jpg",
-    "category": "Útiles Escolares",
-    "description": "Gomas De Borrar con Temáticas.",
-    "soldOut": false
-  },
-  {
     "id": 9,
     "name": "Juego Deportivo",
     "price": 5000,
@@ -88,15 +79,6 @@
     "category": "Ropas",
     "description": "Juego De Vestir",
     "soldOut": false
-  },
-  {
-    "id": 11,
-    "name": "Juego Beish Clasico",
-    "price": 5000,
-    "image": "/emys-shop/img/juegoveichclasicohombre.jpg",
-    "category": "Ropas",
-    "description": "Juego Beish Clasico.",
-    "soldOut": true
   },
   {
     "id": 12,
@@ -192,7 +174,7 @@
     "id": 22,
     "name": "Pegamento De Pestañas",
     "price": 800,
-    "image": "/emys-shop/img/pegamentodepestana.jpg",
+    "image": "/emys-shop/img/pegamentodepestaña.jpg",
     "category": "Kits de Maquillajes",
     "description": "Pegamentos de pestañas con Duración de 65 días.",
     "soldOut": false
@@ -348,6 +330,15 @@
     "image": "/emys-shop/img/ecoflow.jpg",
     "category": "Equipos Electrodomésticos",
     "description": "Delta 3 Classic (Nuevo) 600 USD",
+    "soldOut": false
+  },
+  {
+    "id": 40,
+    "name": "Pantalon Verde",
+    "price": 3500,
+    "image": "/emys-shop/img/pantalondevestirverde.jpg",
+    "category": "Ropas",
+    "description": "Pantalón De Vestir",
     "soldOut": false
   }
 ]
